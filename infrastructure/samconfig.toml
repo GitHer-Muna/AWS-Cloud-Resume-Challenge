@@ -1,0 +1,30 @@
+# SAM configuration file for frontend infrastructure
+version = 0.1
+
+[default]
+[default.global.parameters]
+stack_name = "cloud-resume-frontend"
+
+[default.build.parameters]
+cached = true
+parallel = true
+
+[default.validate.parameters]
+lint = true
+
+[default.deploy.parameters]
+capabilities = "CAPABILITY_IAM"
+confirm_changeset = true
+resolve_s3 = true
+region = "us-east-1"  # Must be us-east-1 for ACM certificates used with CloudFront
+parameter_overrides = [
+  "Environment=prod",
+  # "DomainName=your-domain.com",  # Uncomment and set your domain
+  # "HostedZoneId=Z1234567890ABC",  # Uncomment and set your Route 53 Hosted Zone ID
+]
+
+[default.package.parameters]
+resolve_s3 = true
+
+[default.sync.parameters]
+watch = true
