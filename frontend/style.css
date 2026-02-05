@@ -1,0 +1,279 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f4f4f4;
+    padding: 20px;
+}
+
+/* Container */
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    background-color: #fff;
+    padding: 40px 50px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Header */
+.resume-header {
+    text-align: center;
+    border-bottom: 3px solid #2c3e50;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+}
+
+.resume-header h1 {
+    font-size: 2.5em;
+    color: #2c3e50;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.resume-header .title {
+    font-size: 1.3em;
+    color: #555;
+    margin-bottom: 12px;
+}
+
+.contact-info {
+    font-size: 0.95em;
+    color: #666;
+}
+
+.contact-info a {
+    color: #2980b9;
+    text-decoration: none;
+}
+
+.contact-info a:hover {
+    text-decoration: underline;
+}
+
+.separator {
+    margin: 0 8px;
+    color: #999;
+}
+
+/* Sections */
+.section {
+    margin-bottom: 30px;
+}
+
+.section h2 {
+    color: #2c3e50;
+    font-size: 1.5em;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 8px;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.section p {
+    margin-bottom: 10px;
+    text-align: justify;
+}
+
+.section a {
+    color: #2980b9;
+    text-decoration: none;
+}
+
+.section a:hover {
+    text-decoration: underline;
+}
+
+/* Skills Grid */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.skill-category h3 {
+    color: #34495e;
+    font-size: 1em;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.skill-category p {
+    color: #555;
+    font-size: 0.95em;
+    margin-bottom: 0;
+}
+
+/* Certifications */
+.certification {
+    margin-bottom: 15px;
+}
+
+.certification h3 {
+    color: #27ae60;
+    font-size: 1.1em;
+    margin-bottom: 5px;
+}
+
+.certification p {
+    color: #666;
+    font-size: 0.95em;
+}
+
+/* Projects */
+.project {
+    margin-bottom: 25px;
+}
+
+.project h3 {
+    color: #2c3e50;
+    font-size: 1.15em;
+    margin-bottom: 5px;
+}
+
+.project-tech {
+    color: #7f8c8d;
+    font-style: italic;
+    font-size: 0.9em;
+    margin-bottom: 10px;
+}
+
+.project ul {
+    margin-left: 20px;
+    margin-top: 10px;
+}
+
+.project ul li {
+    margin-bottom: 8px;
+    color: #555;
+}
+
+/* Work Experience */
+.job {
+    margin-bottom: 25px;
+}
+
+.job h3 {
+    color: #2c3e50;
+    font-size: 1.15em;
+    margin-bottom: 5px;
+}
+
+.job-meta {
+    color: #7f8c8d;
+    font-size: 0.95em;
+    margin-bottom: 10px;
+}
+
+.job ul {
+    margin-left: 20px;
+    margin-top: 10px;
+}
+
+.job ul li {
+    margin-bottom: 8px;
+    color: #555;
+}
+
+/* Education */
+.education {
+    margin-bottom: 15px;
+}
+
+.education h3 {
+    color: #2c3e50;
+    font-size: 1.1em;
+    margin-bottom: 5px;
+}
+
+.education p {
+    color: #666;
+    font-size: 0.95em;
+    margin-bottom: 5px;
+}
+
+.education-note {
+    font-style: italic;
+    color: #7f8c8d;
+}
+
+/* Footer */
+.resume-footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 2px solid #ecf0f1;
+    text-align: center;
+}
+
+.visitor-counter {
+    background-color: #ecf0f1;
+    padding: 15px;
+    border-radius: 5px;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+.counter-label {
+    font-weight: 600;
+    color: #2c3e50;
+    margin-right: 10px;
+}
+
+.counter-number {
+    font-size: 1.2em;
+    color: #3498db;
+    font-weight: 700;
+}
+
+.footer-note {
+    font-size: 0.85em;
+    color: #95a5a6;
+    font-style: italic;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 25px 20px;
+    }
+
+    .resume-header h1 {
+        font-size: 2em;
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-info {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .separator {
+        display: none;
+    }
+}
+
+@media print {
+    body {
+        background-color: #fff;
+        padding: 0;
+    }
+
+    .container {
+        box-shadow: none;
+        padding: 0;
+    }
+
+    .visitor-counter {
+        display: none;
+    }
+}
