@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  # DynamoDB Local for testing
+  dynamodb-local:
+    image: amazon/dynamodb-local:latest
+    container_name: resume-dynamodb
+    ports:
+      - "8000:8000"
+    command: "-jar DynamoDBLocal.jar -sharedDb -inMemory"
+    networks:
+      - resume-network
+
+  # Frontend - Simple HTTP server for local testing
+  frontend:
+    image: nginx:alpine
+    container_name: resume-frontend
+    ports:
+      - "3000:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+    networks:
+      - resume-network
+
+  # Backend - Lambda function (for local testing with SAM)
+  # Note: For actual Lambda testing, use SAM CLI commands
+  # This service is mainly for dependency management
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: resume-backend
+    environment:
+      - AWS_DEFAULT_REGION=us-east-1
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY=test
+    depends_on:
+      - dynamodb-local
+    networks:
+      - resume-network
+
+networks:
+  resume-network:
+    driver: bridge
