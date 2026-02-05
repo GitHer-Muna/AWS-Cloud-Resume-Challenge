@@ -1,0 +1,133 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  Cloud Resume Challenge - Backend Infrastructure
+  Serverless application for visitor counter using API Gateway, Lambda, and DynamoDB
+
+Parameters:
+  Environment:
+    Type: String
+    Default: prod
+    AllowedValues:
+      - dev
+      - prod
+    Description: Environment name for resource tagging
+
+Globals:
+  Function:
+    Timeout: 10
+    MemorySize: 128
+    Runtime: python3.11
+    Architectures:
+      - x86_64
+    Environment:
+      Variables:
+        ENVIRONMENT: !Ref Environment
+
+Resources:
+  # DynamoDB Table for storing visitor count
+  VisitorCounterTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: CloudResumeVisitorCounter
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+      Tags:
+        - Key: Project
+          Value: CloudResumeChallenge
+        - Key: Environment
+          Value: !Ref Environment
+      PointInTimeRecoverySpecification:
+        PointInTimeRecoveryEnabled: true
+
+  # Lambda Function for visitor counter
+  VisitorCounterFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: CloudResumeVisitorCounter
+      CodeUri: backend/
+      Handler: app.lambda_handler
+      Description: Lambda function to increment and return visitor count
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref VisitorCounterTable
+      Events:
+        VisitorCounterAPI:
+          Type: Api
+          Properties:
+            Path: /counter
+            Method: post
+            RestApiId: !Ref VisitorCounterApi
+      Tags:
+        Project: CloudResumeChallenge
+        Environment: !Ref Environment
+
+  # API Gateway REST API
+  VisitorCounterApi:
+    Type: AWS::Serverless::Api
+    Properties:
+      Name: CloudResumeVisitorCounterAPI
+      StageName: !Ref Environment
+      Cors:
+        AllowMethods: "'POST, OPTIONS'"
+        AllowHeaders: "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'"
+        AllowOrigin: "'*'"
+        MaxAge: "'600'"
+      Tags:
+        Project: CloudResumeChallenge
+        Environment: !Ref Environment
+
+  # CloudWatch Log Group for Lambda
+  VisitorCounterLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${VisitorCounterFunction}
+      RetentionInDays: 7
+
+  # CloudWatch Alarm for Lambda errors
+  LambdaErrorAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: CloudResume-Lambda-Errors
+      AlarmDescription: Alert when Lambda function has errors
+      MetricName: Errors
+      Namespace: AWS/Lambda
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 5
+      ComparisonOperator: GreaterThanThreshold
+      Dimensions:
+        - Name: FunctionName
+          Value: !Ref VisitorCounterFunction
+      TreatMissingData: notBreaching
+
+Outputs:
+  VisitorCounterApi:
+    Description: API Gateway endpoint URL for visitor counter
+    Value: !Sub "https://${VisitorCounterApi}.execute-api.${AWS::Region}.amazonaws.com/${Environment}/counter"
+    Export:
+      Name: !Sub ${AWS::StackName}-ApiUrl
+
+  VisitorCounterFunction:
+    Description: Lambda Function ARN
+    Value: !GetAtt VisitorCounterFunction.Arn
+    Export:
+      Name: !Sub ${AWS::StackName}-FunctionArn
+
+  DynamoDBTableName:
+    Description: DynamoDB table name
+    Value: !Ref VisitorCounterTable
+    Export:
+      Name: !Sub ${AWS::StackName}-TableName
+
+  ApiId:
+    Description: API Gateway ID
+    Value: !Ref VisitorCounterApi
+    Export:
+      Name: !Sub ${AWS::StackName}-ApiId
